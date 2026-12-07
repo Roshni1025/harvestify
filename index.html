@@ -33,8 +33,8 @@
 
         
         <div class="logo">
-            <img src=".\Harvestifylogo.png" alt="Harvestify Logo">
-             <span>HARVESTIFY</span>
+            <img src="harvestify-logo.png" alt="Harvestify Logo">
+             
         </div>
 
         <nav id="navMenu">
@@ -127,63 +127,79 @@
         </div>
 
         
-<!-- Stock Performance Graph -->
-<div class="stock-graph">
+
+<!-- Interactive Stock Performance Graph -->
+<div class="stock-graph" id="stockGraph">
     <div class="graph-heading">
-        <span>STOCK PERFORMANCE</span>
-        <span class="graph-change">↗ +12.5%</span>
+        <div class="graph-title-wrap">
+            <span class="graph-heading-label">STOCK PERFORMANCE</span>
+            <small class="graph-subtitle">Illustrative price history</small>
+        </div>
+        <span class="graph-change" id="graphChange">↗ +12.5%</span>
     </div>
 
-    <div class="graph-chart">
-        <div class="graph-grid"></div>
+    <div class="graph-chart" id="graphChart">
+        <div class="graph-grid" aria-hidden="true"></div>
 
-        <svg viewBox="0 0 500 120"
+        <div class="graph-y-labels" aria-hidden="true">
+            <span id="graphHigh">₹1,300</span>
+            <span id="graphMid">₹1,150</span>
+            <span id="graphLow">₹1,000</span>
+        </div>
+
+        <svg viewBox="0 0 500 160"
              preserveAspectRatio="none"
              class="stock-svg"
-             aria-label="Illustrative upward stock performance graph">
-
+             id="stockSvg"
+             role="img"
+             aria-label="Illustrative stock price chart">
             <defs>
                 <linearGradient id="graphFill"
                     x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%"
                         stop-color="#70C39B"
-                        stop-opacity="0.25"/>
+                        stop-opacity="0.30"/>
                     <stop offset="100%"
                         stop-color="#70C39B"
-                        stop-opacity="0"/>
+                        stop-opacity="0.01"/>
                 </linearGradient>
             </defs>
-
-            <path
-                d="M0,95 L45,78 L90,85 L135,55
-                   L180,68 L225,42 L270,52
-                   L315,30 L360,45 L405,18
-                   L455,28 L500,8
-                   L500,120 L0,120 Z"
-                fill="url(#graphFill)"/>
-
-            <path
-                d="M0,95 L45,78 L90,85 L135,55
-                   L180,68 L225,42 L270,52
-                   L315,30 L360,45 L405,18
-                   L455,28 L500,8"
-                fill="none"
-                stroke="#70C39B"
-                stroke-width="3"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                vector-effect="non-scaling-stroke"/>
+            <path id="graphArea" class="graph-area"></path>
+            <path id="graphLine" class="graph-line"></path>
+            <g id="graphPoints"></g>
         </svg>
+
+        <div class="graph-tooltip" id="graphTooltip"
+             role="status" aria-live="polite">
+            <small id="tooltipDate">Demo date</small>
+            <strong id="tooltipPrice">₹1,000</strong>
+        </div>
     </div>
 
-    <div class="graph-labels">
-        <span>1W</span>
-        <span>1M</span>
-        <span>3M</span>
-        <span>6M</span>
-        <span>1Y</span>
+    <div class="graph-bottom">
+        <div class="graph-labels" id="graphLabels">
+            <span>Start</span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span>Latest</span>
+        </div>
+
+        <div class="graph-periods" aria-label="Chart time range">
+            <button type="button" data-period="1W"
+                    aria-pressed="false">1W</button>
+            <button type="button" data-period="1M"
+                    aria-pressed="false">1M</button>
+            <button type="button" data-period="3M"
+                    aria-pressed="false">3M</button>
+            <button type="button" data-period="6M"
+                    aria-pressed="false">6M</button>
+            <button type="button" data-period="1Y"
+                    aria-pressed="true">1Y</button>
+        </div>
     </div>
 </div>
+
 
 
         <div class="sell-input">
@@ -327,55 +343,84 @@
         </div>
 
 
-        <div class="problem-cards">
+        
+<div class="problem-cards">
 
-            <div class="problem-card">
+    <button class="problem-card" type="button"
+        data-feature="fifo">
+        <span>01</span>
+        <h3>FIFO</h3>
+        <p>
+            Understand which purchase lots are considered
+            when calculating a potential sale.
+        </p>
+        <small>Explore FIFO →</small>
+    </button>
 
-                <span>01</span>
+    <button class="problem-card" type="button"
+        data-feature="gain">
+        <span>02</span>
+        <h3>Capital Gain</h3>
+        <p>
+            See how your potential sale affects realized gains.
+        </p>
+        <small>Explore Capital Gain →</small>
+    </button>
 
-                <h3>
-                    FIFO
-                </h3>
+    <button class="problem-card" type="button"
+        data-feature="tax">
+        <span>03</span>
+        <h3>Tax Impact</h3>
+        <p>
+            Estimate the tax impact before making a
+            selling decision.
+        </p>
+        <small>Explore Tax Impact →</small>
+    </button>
 
-                <p>
-                    Understand which purchase lots
-                    are considered when calculating
-                    a potential sale.
-                </p>
+</div>
+</section>
 
-            </div>
+<!-- FEATURE DETAIL MODAL -->
+<div class="feature-modal" id="featureModal"
+     aria-hidden="true">
 
+    <div class="feature-modal-content"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="featureTitle">
 
-            <div class="problem-card">
+        <button class="modal-close" id="modalClose"
+            type="button" aria-label="Close">
+            &times;
+        </button>
 
-                <span>02</span>
+        <span class="modal-label">HARVESTIFY INSIGHTS</span>
 
-                <h3>
-                    Capital Gain
-                </h3>
+        <h2 id="featureTitle">Feature Title</h2>
 
-                <p>
-                    See how your potential sale
-                    affects realized gains.
-                </p>
+        <p id="featureDescription"></p>
 
-            </div>
+        <div class="modal-example">
+            <span class="modal-example-label">
+                UNDERSTAND WITH AN EXAMPLE
+            </span>
 
+            <div id="featureExample"></div>
+        </div>
 
-            <div class="problem-card">
+        <div class="modal-takeaway">
+            <span>WHY IT MATTERS</span>
+            <p id="featureTakeaway"></p>
+        </div>
 
-                <span>03</span>
+        <button class="modal-done" id="modalDone"
+            type="button">
+            Got it →
+        </button>
 
-                <h3>
-                    Tax Impact
-                </h3>
+    </div>
 
-                <p>
-                    Estimate the tax impact before
-                    making a selling decision.
-                </p>
-
-            </div>
 
         </div>
 
@@ -879,10 +924,7 @@
                 behind Harvestify.
             </h2>
 
-            <p>
-                Replace the details below with
-                your actual founder information.
-            </p>
+            
 
         </div>
 
@@ -890,7 +932,11 @@
         <div class="founder-grid">
 
 
-            <div class="founder-card">
+            <div class="founder-card"
+     data-photo="Janvi.png"
+     tabindex="0"
+     role="button"
+     aria-label="View Janvi Chaudhary's profile">
 
                 <div class="founder-image">
                     F1
@@ -920,7 +966,11 @@
             </div>
 
 
-            <div class="founder-card">
+            <div class="founder-card"
+     data-photo="Harshita.png"
+     tabindex="0"
+     role="button"
+     aria-label="View Harshita Prasad's profile">
 
                 <div class="founder-image">
                     F2
@@ -952,7 +1002,11 @@
 
             
 <!-- THIRD FOUNDER CARD -->
-<div class="founder-card">
+<div class="founder-card"
+     data-photo="Roshni.png"
+     tabindex="0"
+     role="button"
+     aria-label="View Roshni Kumari's profile">
     <div class="founder-image">
         <span>F3</span>
     </div>
@@ -994,7 +1048,7 @@
             <h2>
                 Know.
                 Calculate.
-                <span>Grow.</span>
+                <span>Grow</span>
             </h2>
 
             <p>
@@ -1002,9 +1056,9 @@
                 before your next move.
             </p>
 
-            <a href="#" class="primary-button">
-                Explore Harvestify →
-            </a>
+            <a href="#" class="primary-button" id="exploreHarvestify">
+    Explore Harvestify →
+</a>
 
         </div>
 
@@ -1020,11 +1074,11 @@
             
         <div class="logo">
             <img
-            src=".\Harvestifylogo.png"
+            src="harvestify-logo.png"
             alt="Harvestify Logo"
             class="footer-logo"
             >
-            <span>HARVESTIFY</span>
+            
         </div>
 
 
@@ -1063,7 +1117,14 @@
     </footer>
 
 
-    <script src="script.js"></script>
+    <script src="script.js">
+
+
+    </script>
+
+
+
+    
 
 </body>
 
